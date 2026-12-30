@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="View your saved booking confirmation and reference number on ServiceHub.">
+  <title>Booking Confirmation | ServiceHub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23640017'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23FAF9E6'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">S</span>
+        <span>ServiceHub</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="../index.html#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="bill.html">Booked Bill</a>
+        <a class="nav-cta" href="booking.html">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container container--narrow">
+        <article class="panel confirmation-panel">
+          <div class="confirmation-badge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <p class="eyebrow eyebrow--success">Sample Confirmation</p>
+          <h1>Booking Confirmation</h1>
+          <p class="confirmation-lead">
+            Below is a sample confirmation layout showing how your reservation summary and reference number will appear once submitted.
+          </p>
+
+          <div class="reference-box">
+            <span class="reference-box__label">Booking Reference</span>
+            <strong class="reference-box__value">SH-DEMO-0001</strong>
+          </div>
+
+          <dl class="detail-grid">
+            <div class="detail-grid__row">
+              <dt>Customer Name</dt>
+              <dd>Guest Customer</dd>
+            </div>
+            <div class="detail-grid__row">
+              <dt>Selected Service</dt>
+              <dd>Sample A</dd>
+            </div>
+            <div class="detail-grid__row">
+              <dt>Service ID</dt>
+              <dd>SERVICE-0001</dd>
+            </div>
+            <div class="detail-grid__row">
+              <dt>Booking Date</dt>
+              <dd>15 Jan 2027</dd>
+            </div>
+            <div class="detail-grid__row">
+              <dt>Time Slot</dt>
+              <dd>11:00</dd>
+            </div>
+            <div class="detail-grid__row">
+              <dt>Duration</dt>
+              <dd>84 min</dd>
+            </div>
+            <div class="detail-grid__row detail-grid__row--total">
+              <dt>Price (no currency specified)</dt>
+              <dd>306</dd>
+            </div>
+          </dl>
+
+          <p class="summary-note">
+            Sample preview using dataset record <code>SERVICE-0001</code>. Fictional demo project &mdash; no real email or payment is processed.
+          </p>
+
+          <div class="form-actions">
+            <a class="button" href="bill.html">View Booked Bill</a>
+            <a class="button button--outline" href="../index.html">Return to Homepage</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="logo logo--footer">ServiceHub</p>
+        <p>
+          A fictional service-booking website created for a Web Development Internship assignment. No real bookings, emails, or payments are processed.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h2>Navigation</h2>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="confirmation.html">Confirmation</a></li>
+          <li><a href="bill.html">Booked Bill</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2>Contact (Fictional)</h2>
+        <ul class="footer__links">
+          <li><a href="mailto:concierge@servicehub.example">concierge@servicehub.example</a></li>
+          <li>Available slots: 09:00, 11:00, 15:30</li>
+          <li>Frontend-only demo using JSON &amp; LocalStorage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>ServiceHub &mdash; Fictional Internship Practice Project.</p>
+      <p>Dataset prices carry no specified currency and include no added taxes or fees.</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/confirmation.js"></script>
+</body>
+</html>

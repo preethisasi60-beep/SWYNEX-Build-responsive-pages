@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (booking form submission - Task 2),"Enter valid booking details and confirm redirect to confirmation and bill pages.","Deferred to Task 2 (Implement booking form). Current scope is Task 1 (Build responsive pages) only.",Pending (Task 2),
+T02,Missing or empty input (booking form validation - Task 2),"Submit empty required fields and verify inline validation prevents submission.","Deferred to Task 2 (Implement booking form). Current scope is Task 1 (Build responsive pages) only.",Pending (Task 2),
+T03,Constraint violation (invalid email/phone/past date - Task 2),"Reject invalid input formats and past dates with clear field messages.","Deferred to Task 2 (Implement booking form). Current scope is Task 1 (Build responsive pages) only.",Pending (Task 2),

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Printable booking bill and receipt generated from your saved ServiceHub reservation.">
+  <title>Booked Bill | ServiceHub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23640017'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23FAF9E6'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">S</span>
+        <span>ServiceHub</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="../index.html#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="bill.html" aria-current="page">Booked Bill</a>
+        <a class="nav-cta" href="booking.html">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header no-print">
+      <div class="container container--narrow">
+        <p class="eyebrow">Receipt</p>
+        <h1>Booked Service Bill</h1>
+        <p class="page-header__lead">
+          A printable summary of your latest saved booking. No taxes, discounts, or extra charges have been added.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container container--narrow">
+        <!-- Print-ready Bill Sheet -->
+        <article id="bill-sheet" class="bill-sheet">
+          <div class="bill-sheet__header">
+            <div>
+              <p class="logo logo--bill">ServiceHub</p>
+              <p class="bill-sheet__subtitle">Fictional Service-Booking Receipt</p>
+            </div>
+            <div class="bill-sheet__meta">
+              <p><span>Booking Reference</span><strong>SH-DEMO-0001</strong></p>
+              <p><span>Issued On</span><strong>30 Dec 2026</strong></p>
+            </div>
+          </div>
+
+          <div class="bill-info-grid">
+            <div class="bill-info-block">
+              <h2>Customer Details</h2>
+              <p><strong>Guest Customer</strong></p>
+              <p>guest@servicehub.example</p>
+              <p>555-010-2040</p>
+            </div>
+
+            <div class="bill-info-block">
+              <h2>Booking Details</h2>
+              <p><span>Service ID:</span> <strong>SERVICE-0001</strong></p>
+              <p><span>Booking Date:</span> <strong>15 Jan 2027</strong></p>
+              <p><span>Time Slot:</span> <strong>11:00</strong></p>
+            </div>
+          </div>
+
+          <div class="bill-table-wrap">
+            <table class="bill-table">
+              <thead>
+                <tr>
+                  <th scope="col">Service ID</th>
+                  <th scope="col">Service</th>
+                  <th scope="col">Duration</th>
+                  <th scope="col">Slot</th>
+                  <th scope="col" class="num-col">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>SERVICE-0001</td>
+                  <td>Sample A</td>
+                  <td>84 min</td>
+                  <td>11:00</td>
+                  <td class="num-col">306</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row" colspan="4" class="total-label">Total Amount (no currency specified)</th>
+                  <td class="num-col total-value">306</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="bill-sheet__footer">
+            <p>
+              Sample receipt preview using dataset record <code>SERVICE-0001</code>. No taxes, GST, discounts, or additional charges are applied.
+            </p>
+            <p>
+              ServiceHub is a fictional Web Development Internship practice project. No real booking or payment takes place.
+            </p>
+          </div>
+        </article>
+
+        <!-- Action Buttons (hidden when printing) -->
+        <div id="bill-actions" class="form-actions bill-actions no-print">
+          <button id="print-bill" class="button" type="button">Print Bill</button>
+          <a class="button button--outline" href="confirmation.html">View Confirmation</a>
+          <a class="button button--outline" href="services.html">Browse Services</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="logo logo--footer">ServiceHub</p>
+        <p>
+          A fictional service-booking website created for a Web Development Internship assignment. No real bookings, emails, or payments are processed.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h2>Navigation</h2>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="confirmation.html">Confirmation</a></li>
+          <li><a href="bill.html">Booked Bill</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2>Contact (Fictional)</h2>
+        <ul class="footer__links">
+          <li><a href="mailto:concierge@servicehub.example">concierge@servicehub.example</a></li>
+          <li>Available slots: 09:00, 11:00, 15:30</li>
+          <li>Frontend-only demo using JSON &amp; LocalStorage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>ServiceHub &mdash; Fictional Internship Practice Project.</p>
+      <p>Dataset prices carry no specified currency and include no added taxes or fees.</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/bill.js"></script>
+</body>
+</html>

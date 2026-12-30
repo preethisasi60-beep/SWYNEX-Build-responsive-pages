@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reserve a fictional service appointment with client-side validation on ServiceHub.">
+  <title>Book a Service | ServiceHub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23640017'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23FAF9E6'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">S</span>
+        <span>ServiceHub</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="../index.html#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="bill.html">Booked Bill</a>
+        <a class="nav-cta" href="booking.html" aria-current="page">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Reservation Form</p>
+        <h1>Request a Booking</h1>
+        <p class="page-header__lead">
+          Review your chosen service details and complete the form below. This is a fictional demonstration using browser LocalStorage &mdash; please do not enter sensitive personal data.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div class="booking-layout">
+          <!-- Booking Form Column -->
+          <div class="panel booking-form-panel">
+            <h2>Your Booking Details</h2>
+            <p class="panel__subtitle">All fields marked with <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+
+            <form id="booking-form" novalidate>
+              <div class="form-field">
+                <label for="service-select">Selected Service <span class="required-mark" aria-hidden="true">*</span></label>
+                <select id="service-select" name="serviceId" disabled>
+                  <option value="SERVICE-0001" selected>SERVICE-0001 &mdash; Sample A (84 min, Slot 11:00, Price 306)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="customer-name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+                <input
+                  id="customer-name"
+                  name="customerName"
+                  type="text"
+                  placeholder="Enter your full name"
+                  autocomplete="name"
+                  disabled
+                >
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="customer-email">Email Address <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="customer-email"
+                    name="customerEmail"
+                    type="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                    disabled
+                  >
+                </div>
+
+                <div class="form-field">
+                  <label for="customer-phone">Phone Number <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="customer-phone"
+                    name="customerPhone"
+                    type="tel"
+                    placeholder="e.g. 555-010-2040"
+                    autocomplete="tel"
+                    disabled
+                  >
+                  <p class="field-hint">Enter 7 to 15 digits.</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="booking-date">Booking Date <span class="required-mark" aria-hidden="true">*</span></label>
+                  <input
+                    id="booking-date"
+                    name="bookingDate"
+                    type="date"
+                    disabled
+                  >
+                  <p class="field-hint">Choose today or a future date.</p>
+                </div>
+
+                <div class="form-field">
+                  <label for="time-slot">Available Time Slot <span class="required-mark" aria-hidden="true">*</span></label>
+                  <select id="time-slot" name="timeSlot" disabled>
+                    <option value="11:00" selected>11:00 (Available slot)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button id="submit-booking" class="button" type="submit" disabled>Confirm Booking</button>
+                <a class="button button--outline" href="services.html">Back to Services</a>
+              </div>
+              <p class="field-hint" style="margin-top: 0.75rem;">Form submission is disabled in this static preview.</p>
+            </form>
+          </div>
+
+          <!-- Selected Service Summary Column -->
+          <aside class="panel summary-panel" aria-label="Selected service summary">
+            <p class="eyebrow">Summary</p>
+            <h2>Selected Service</h2>
+
+            <p class="summary-service-id">SERVICE-0001</p>
+            <h3 class="summary-service-name">Sample A</h3>
+
+            <dl class="summary-list">
+              <div class="summary-list__row">
+                <dt>Duration</dt>
+                <dd>84 min</dd>
+              </div>
+              <div class="summary-list__row">
+                <dt>Price</dt>
+                <dd>306</dd>
+              </div>
+              <div class="summary-list__row">
+                <dt>Available Slot</dt>
+                <dd>11:00</dd>
+              </div>
+            </dl>
+
+            <p class="summary-note">
+              Sample preview using dataset record <code>SERVICE-0001</code>. Prices are plain numeric values (no currency specified). No taxes or online payments apply.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="logo logo--footer">ServiceHub</p>
+        <p>
+          A fictional service-booking website created for a Web Development Internship assignment. No real bookings, emails, or payments are processed.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h2>Navigation</h2>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="confirmation.html">Confirmation</a></li>
+          <li><a href="bill.html">Booked Bill</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2>Contact (Fictional)</h2>
+        <ul class="footer__links">
+          <li><a href="mailto:concierge@servicehub.example">concierge@servicehub.example</a></li>
+          <li>Available slots: 09:00, 11:00, 15:30</li>
+          <li>Frontend-only demo using JSON &amp; LocalStorage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>ServiceHub &mdash; Fictional Internship Practice Project.</p>
+      <p>Dataset prices carry no specified currency and include no added taxes or fees.</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>

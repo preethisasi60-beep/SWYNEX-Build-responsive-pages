@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore, search, filter, and sort all 24 fictional services in the ServiceHub catalog.">
+  <title>Services | ServiceHub</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23640017'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='bold' fill='%23FAF9E6'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="../index.html">
+        <span class="logo__mark" aria-hidden="true">S</span>
+        <span>ServiceHub</span>
+      </a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="services.html" aria-current="page">Services</a>
+        <a href="../index.html#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="bill.html">Booked Bill</a>
+        <a class="nav-cta" href="booking.html">Book Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <p class="eyebrow">Service Catalog</p>
+        <h1>Our Services</h1>
+        <p class="page-header__lead">
+          Browse all <span data-service-count>Loading</span> services loaded dynamically from the dataset. Prices are shown as plain numeric values because no currency is specified.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <!-- Filter & Sort Controls -->
+        <div class="controls-bar" role="region" aria-label="Search, filter, and sort services">
+          <div class="control-group control-group--search">
+            <label for="search-input">Search by name or ID</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="e.g. Sample A or SERVICE-0005"
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="control-group">
+            <label for="slot-filter">Available slot</label>
+            <select id="slot-filter">
+              <option value="all">All slots</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="default">Default order (ID)</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="duration-asc">Duration: Short to Long</option>
+              <option value="duration-desc">Duration: Long to Short</option>
+            </select>
+          </div>
+
+          <div class="control-group control-group--action">
+            <button id="reset-filters" class="button button--outline" type="button">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Live Result Counter -->
+        <div class="results-meta">
+          <p id="results-count" aria-live="polite">Loading services…</p>
+          <p class="results-meta__note">Select any service to continue to the booking page.</p>
+        </div>
+
+        <!-- Dynamic Service Cards Grid -->
+        <div id="services-grid" class="services-grid"></div>
+
+        <!-- Empty Search/Filter State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <h2>No matching services found</h2>
+          <p>
+            No services match your current search query or selected time slot. Try clearing your filters to view all listings.
+          </p>
+          <button id="empty-reset-filters" class="button" type="button">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <p class="logo logo--footer">ServiceHub</p>
+        <p>
+          A fictional service-booking website created for a Web Development Internship assignment. No real bookings, emails, or payments are processed.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h2>Navigation</h2>
+        <ul class="footer__links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="confirmation.html">Confirmation</a></li>
+          <li><a href="bill.html">Booked Bill</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h2>Contact (Fictional)</h2>
+        <ul class="footer__links">
+          <li><a href="mailto:concierge@servicehub.example">concierge@servicehub.example</a></li>
+          <li>Available slots: 09:00, 11:00, 15:30</li>
+          <li>Frontend-only demo using JSON &amp; LocalStorage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>ServiceHub &mdash; Fictional Internship Practice Project.</p>
+      <p>Dataset prices carry no specified currency and include no added taxes or fees.</p>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/services.js"></script>
+</body>
+</html>
